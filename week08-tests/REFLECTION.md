@@ -1,37 +1,17 @@
 # Individuālā refleksija
 
-Aizpildiet šo daļu individuāli nodarbības beigās, **neizmantojot mākslīgā intelekta rīkus**.
-
-Ieteicamais kopējais apjoms: **aptuveni 200–300 vārdi**.
-
----
-
 ## 1. Tests, kas krīt
 
-10. sadaļas 1. izmēģinājumā jūs salauzāt `validate()`.
-
-Kurš tests kļuva sarkans un kurš palika zaļš? Ko jums par šo kļūdu pateica `Expected` / `Received` rindas? Kāpēc tests ar tieši 3 rakstzīmēm (robeža) ir vērtīgāks nekā vēl viens tests ar 10 rakstzīmēm?
-
----
+Kad nomainīju validate() no < 3 uz < 2, sarkans palika tests, kurā bija pārbaudīts pārāk īss teksts. Tests ar 10 rakstzīmēm palika zaļš. Expected un Received rindas parādīja, ka programma atgrieza citu rezultātu nekā bija gaidīts. Tests ar tieši 3 rakstzīmēm ir svarīgs, jo tas pārbauda robežu un var atrast kļūdu, kuru parasts tests var nepamanīt.
 
 ## 2. Ko testi neatrod
 
-3. un 4. izmēģinājumā viens rīks klusēja, cits — nē.
-
-Kas notika bez `await`, un kāpēc `npm run lint` to neatrada? Kas notika ar tipa kļūdu testā: ko teica `npm test` un ko `npm run build`? Ko tas nozīmē, ja kāds palaiž tikai vienu no tām?
-
----
+Kad izdzēsu await pie userEvent.click, darbība vēl nebija pabeigusies, bet tests jau turpinājās. Lint šo kļūdu neatrada, jo tas nepārbauda visu programmas darbību. Bez if (!result.ok) return kļuva problēmas ar rezultāta pārbaudi. npm test parādīja tipa kļūdu, un npm run build arī parādīja, ka kodā ir problēma. Tas nozīmē, ka labāk palaist abas pārbaudes, nevis tikai vienu.
 
 ## 3. Kas padara kodu testējamu
 
-Filtru mēs iznesām no komponentes funkcijā `filterProjects`. `daysUntil` pieņem `today` kā parametru.
-
-Paskaidrojiet ar saviem vārdiem, kāpēc abi šie lēmumi atvieglo testēšanu. Nosauciet vienu citu vietu CampusFlow, kuru šobrīd būtu grūti testēt, un ko jūs mainītu.
-
----
+filterProjects ir vieglāk pārbaudīt, jo filtrēšana ir atsevišķā funkcijā. Nav jāpalaiž visa programma, lai redzētu vai tā strādā. daysUntil pieņem today kā parametru, tāpēc var pārbaudīt dažādus datumus. Vēl būtu labi atdalīt datu ielādi no lapas koda, jo to pašlaik būtu grūtāk pārbaudīt.
 
 ## 4. Sarkans GitHub
 
-5. izmēģinājumā jūs ar nolūku iesūtījāt salauztu kodu.
-
-Kurš solis krita, un kuri netika palaisti? Kam šī pārbaude noder, ja jūs jau pats palaižat `npm test` savā datorā? Padomājiet par komandu, kurā strādā vairāki cilvēki.
+Palaidienā ar break validation on purpose kļūda bija testu pārbaudes solī, un nākamie soļi netika palaisti. GitHub Actions ir noderīgs, jo tas automātiski pārbauda kodu arī tad, kad to ieliek GitHub. Tas palīdz komandai, jo citi cilvēki var pamanīt kļūdas pirms koda pievienošanas galvenajai versijai.
