@@ -1,4 +1,5 @@
 import type { LoadState, Project, ProjectFilter } from "../types";
+import { filterProjects } from "../projectFilter";
 import ProjectCard from "./ProjectCard";
 import { LoadingBox, ErrorBox, EmptyBox } from "./StateBox";
 
@@ -17,8 +18,7 @@ function ProjectList({ state, filter, onRetry }: ProjectListProps) {
     return <ErrorBox message={state.message} onRetry={onRetry} />;
   }
 
-  const visible =
-    filter === "all" ? state.data : state.data.filter((project) => project.status === filter);
+  const visible = filterProjects(state.data, filter);
 
   if (visible.length === 0) {
     return <EmptyBox title="No projects to show" text="Try a different filter or check back later." />;
