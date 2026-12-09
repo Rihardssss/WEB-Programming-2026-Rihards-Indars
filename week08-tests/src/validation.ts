@@ -21,7 +21,7 @@ export function validate(values: FormValues): ValidationResult {
   const errors: FormErrors = {};
 
   const title = values.title.trim();
-  if (title.length < 3) {
+  if (title.length < 2) {
     errors.title = "Title needs at least 3 characters.";
   }
 
