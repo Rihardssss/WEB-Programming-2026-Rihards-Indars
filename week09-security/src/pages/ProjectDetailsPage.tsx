@@ -3,6 +3,7 @@ import type { LoadState, Project } from "../types";
 import { LoadingBox, ErrorBox, EmptyBox } from "../components/StateBox";
 import { categoryBadge, progressColor, statusLabel } from "../projectStyles";
 import { formatDate, daysUntil } from "../format";
+import { renderRichText } from "../richText";
 
 interface ProjectDetailsPageProps {
   projects: LoadState<Project[]>;
@@ -55,7 +56,7 @@ function ProjectDetailsPage({ projects, onRetry }: ProjectDetailsPageProps) {
           </div>
 
           <h1 className="mt-6 mb-2 text-[28px] tracking-[-0.03em]">{project.title}</h1>
-          <p className="m-0 text-sm text-app-muted">{project.description}</p>
+          <p className="m-0 text-sm text-app-muted">{renderRichText(project.description)}</p>
 
           <div className="mt-[22px] mb-[9px] flex items-center justify-between gap-3 text-[11px] font-bold text-app-muted">
             <span>{dueText(project)}</span>
